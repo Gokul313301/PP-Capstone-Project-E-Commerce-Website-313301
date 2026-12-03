@@ -49,3 +49,18 @@ def test_login_valid_user(page):
 
     # Verify Account Deleted
     home_page.verify_account_deleted()
+
+def test_login_with_invalid_credentials(page):
+
+    login_page = LoginPage(page)
+
+    login_page.navigate()
+
+    login_page.verify_login_page()
+
+    login_page.login(
+        "invalid@test.com",
+        "wrongpassword"
+    )
+
+    login_page.verify_invalid_login_error()

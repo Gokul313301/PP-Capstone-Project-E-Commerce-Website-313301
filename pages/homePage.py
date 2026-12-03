@@ -44,3 +44,11 @@ class HomePage(BasePage):
         self.click(
             self.CONTINUE_BUTTON
         )
+
+    LOGOUT_LINK = "a[href='/logout']"
+
+    def logout(self):
+
+        self.click(
+            self.LOGOUT_LINK
+        )
